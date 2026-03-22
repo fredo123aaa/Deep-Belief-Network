@@ -83,19 +83,24 @@ def generer_image_RBM(rbm, n_gibbs=1000, n_images=10, img_shape=(20,16)):
     return v
 
 if __name__ == "__main__":
+    DATASET_INDEX = 11
 
-    N_GIBBS = 10
+    N_GIBBS = 1000
 
-    X = lire_alpha_digit(0)
-    print(X.shape)        # should be (39, 320)
-    print(X.min())        # should be 0.0
-    print(X.max())        # should be 1.0
-    print(X.mean())       # should be somewhere around 0.2 - 0.5
+    N_EPOCHS = 100 # I prefer 200
+    L_RATE = 0.01
+
+    X = lire_alpha_digit(DATASET_INDEX)
+    print(X.shape)
+    print(X.min())
+    print(X.max())
+    print(X.mean())
+
     plt.imshow(X[0].reshape(20, 16), cmap="gray")
     plt.show()
+    
     rbm = RBM(X.shape[1], 200)
-    train_RBM(rbm, X)
+    train_RBM(rbm, X, epochs=N_EPOCHS, lr=L_RATE)
     
     generated = generer_image_RBM(rbm, n_images=10,n_gibbs= N_GIBBS,
                                   img_shape=(20, 16))
-    #rbm = RBM()
