@@ -60,6 +60,8 @@ def train_RBM(rbm, X, epochs=100, lr=0.1, batch_size=10, verbose=True):
 
         if verbose and (epoch % 10 == 0 or epoch == 1):
             print(f"Epoch {epoch:3d}/{epochs} - MSE of the reconstruction: {mean_error:5f}")
+
+    rbm.errors = errors
     return rbm
 
 def generer_image_RBM(rbm, n_gibbs=1000, n_images=10, img_shape=(20,16)):
@@ -85,12 +87,12 @@ def generer_image_RBM(rbm, n_gibbs=1000, n_images=10, img_shape=(20,16)):
     return v
 
 if __name__ == "__main__":
-    DATASET_INDEX = 12
+    DATASET_INDEX = 0
 
-    N_GIBBS = 100
+    N_GIBBS = 10
 
     N_EPOCHS = 100 # I prefer 200
-    L_RATE = 0.01
+    L_RATE = 0.1
 
     X = lire_alpha_digit(DATASET_INDEX)
     print(X.shape)

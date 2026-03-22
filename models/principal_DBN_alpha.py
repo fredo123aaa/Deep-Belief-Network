@@ -6,7 +6,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from utils import sigmoid, sample_bernoulli
 from load_data import lire_alpha_digit
-from principal_RBM_alpha import RBM, entree_sortie_RBM, sortie_entree_RBM, train_RBM
+from models.principal_RBM_alpha import RBM, entree_sortie_RBM, sortie_entree_RBM, train_RBM
 
 def init_DBN(layer_sizes):
     dbn = []

@@ -6,10 +6,16 @@ mat = sio.loadmat('binaryalphadigs.mat')
 
 def lire_alpha_digit(c):
     mat = sio.loadmat('binaryalphadigs.mat')
-    data = mat['dat'][c]
-    samples = np.array([data[i] for i in range(len(data))])
-    X = samples.reshape(-1, 20*16)
-    return X
+    data = mat['dat']
+    if isinstance(c, int):#We made this to generalize the input of 
+        c = [c]
+    
+    images = []
+    for idx in c:
+        for i in range(len(data[idx])):
+            images.append(data[idx][i].flatten())
+    
+    return np.array(images, dtype=float)
        
 if __name__ == "__main__":
     index = 15
