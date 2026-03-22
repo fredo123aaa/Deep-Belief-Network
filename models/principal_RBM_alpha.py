@@ -21,7 +21,7 @@ def entree_sortie_RBM(rbm, v):
 def sortie_entree_RBM(rbm, h):
     return sigmoid(h @ rbm.w.T + rbm.a)
     
-def train_RBM(rbm, X, epochs=100, lr=0.01, batch_size=2, verbose=True):
+def train_RBM(rbm, X, epochs=100, lr=0.1, batch_size=10, verbose=True):
     n_samples = X.shape[0]
     errors = []
 
@@ -50,7 +50,7 @@ def train_RBM(rbm, X, epochs=100, lr=0.01, batch_size=2, verbose=True):
             rbm.a += lr * np.mean(v0-v1, axis=0, keepdims=True)
             rbm.b += lr * np.mean(ph0-ph1, axis=0, keepdims=True)
 
-            epoch_error += np.mean((v0-v1) ** 2)
+            epoch_error += np.mean((v0-pv1) ** 2)
             n_batches += 1
 
         mean_error = epoch_error / n_batches
@@ -60,11 +60,42 @@ def train_RBM(rbm, X, epochs=100, lr=0.01, batch_size=2, verbose=True):
             print(f"Epoch {epoch:3d}/{epochs} - MSE of the reconstruction: {mean_error:5f}")
     return rbm
 
-#def generer_image_RBM()
+def generer_image_RBM(rbm, n_gibbs=1000, n_images=10, img_shape=(20,16)):
+    n_visible = rbm.w.shape[0]
+
+    v = sample_bernoulli(0.5 * np.ones((n_images, n_visible)))
+
+    for _ in range(n_gibbs):
+        ph = entree_sortie_RBM(rbm, v)
+        h = sample_bernoulli(ph)
+        pv = sortie_entree_RBM(rbm, h)
+        v = sample_bernoulli(pv)
+
+    fig, axes = plt.subplots(1, n_images, figsize=(n_images * 1.5, 2))
+    for i, ax in enumerate(axes):
+        ax.imshow(v[i].reshape(img_shape), cmap="gray", interpolation="nearest")
+        ax.axis("off")
+
+    plt.suptitle(f"Generated images ({n_gibbs} Gibbs steps)", fontsize=10)
+    plt.tight_layout()
+    plt.show()
+
+    return v
 
 if __name__ == "__main__":
+
+    N_GIBBS = 10
+
     X = lire_alpha_digit(0)
+    print(X.shape)        # should be (39, 320)
+    print(X.min())        # should be 0.0
+    print(X.max())        # should be 1.0
+    print(X.mean())       # should be somewhere around 0.2 - 0.5
+    plt.imshow(X[0].reshape(20, 16), cmap="gray")
+    plt.show()
     rbm = RBM(X.shape[1], 200)
     train_RBM(rbm, X)
     
+    generated = generer_image_RBM(rbm, n_images=10,n_gibbs= N_GIBBS,
+                                  img_shape=(20, 16))
     #rbm = RBM()
