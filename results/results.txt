@@ -1,0 +1,32 @@
+PART 1 — Binary AlphaDigits
+
+RBM on 1 character (digit 2)
+Dataset shape: (39, 320)
+Saved: results/rbm_mse_1char.png
+Saved: results/rbm_generated_1char.png
+
+RBM on 10 characters (digits 0-9)
+Dataset shape: (390, 320)
+Saved: results/rbm_mse_10chars.png
+Saved: results/rbm_generated_10chars.png
+
+DBN on 10 characters (digits 0-9)
+Saved: results/dbn_generated_10chars.png
+PART 2 — MNIST Analysis
+
+Loading MNIST ...
+  Train: (5000, 784)  Test: (10000, 784)
+Fig 1 — Error rate vs number of layers (200 neurons/layer)
+
+  Config: [784, 200, 200, 10]  
+  Pre-training ...
+  Pre-training done in 213.5s
+  Backprop (pre-trained) ...
+  Backprop (pre-trained) done in 218.5s
+  Backprop (random) ...
+  Backprop (random) done in 159.2s
+  Pre-trained — train: 0.0000  test: 0.0593
+  Random      — train: 0.9010  test: 0.8991
+
+  Config: [784, 200, 200, 200, 10]  
+  Pre-training ...
