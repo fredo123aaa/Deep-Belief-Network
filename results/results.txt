@@ -30,3 +30,47 @@ Fig 1 — Error rate vs number of layers (200 neurons/layer)
 
   Config: [784, 200, 200, 200, 10]  
   Pre-training ...
+  Pre-training done in 107.9s
+  Backprop (pre-trained) ...
+  Backprop (pre-trained) done in 160.2s
+  Backprop (random) ...
+  Backprop (random) done in 178.7s
+  Pre-trained — train: 0.0000  test: 0.0496
+  Random      — train: 0.8874  test: 0.8865
+
+  Config: [784, 200, 200, 200, 200, 10]  
+  Pre-training ...
+  Pre-training done in 125.5s
+  Backprop (pre-trained) ...
+  Backprop (pre-trained) done in 203.7s
+  Backprop (random) ...
+  Backprop (random) done in 205.5s
+  Pre-trained — train: 0.0000  test: 0.0530
+  Random      — train: 0.9024  test: 0.8968
+
+  Config: [784, 200, 200, 200, 200, 200, 10]  
+  Pre-training ...
+  Pre-training done in 151.7s
+  Backprop (pre-trained) ...
+  Backprop (pre-trained) done in 193.3s
+  Backprop (random) ...
+  Backprop (random) done in 246.1s
+  Pre-trained — train: 0.0000  test: 0.0535
+  Random      — train: 0.8874  test: 0.8865
+Saved: results/fig1_layers.png
+Fig 2 — Error rate vs neurons per layer (2 hidden layers)
+
+  Config: [784, 100, 100, 10]  
+  Pre-training ...
+  Pre-training done in 42.2s
+  Backprop (pre-trained) ...
+  Backprop (pre-trained) done in 51.3s
+  Backprop (random) ...
+  Backprop (random) done in 60.0s
+  Pre-trained — train: 0.0000  test: 0.0699
+  Random      — train: 0.9014  test: 0.8990
+
+  Config: [784, 200, 200, 10]  
+  Pre-training ...
+  Pre-training done in 78.9s
+  Backprop (pre-trained) ...
