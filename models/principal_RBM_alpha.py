@@ -34,4 +34,9 @@ def train(rbm, X, epochs=100, lr=0.1, batch_size=128, verbose=True):
             
             h0 = sample_bernoulli(ph0)
 
-    return rbm2,
+            pv1 = sortie_entree_RBM(rbm, h0)
+            v1 = sample_bernoulli(pv1)
+
+            ph1 = sortie_entree_RBM(rbm, v1)
+
+    return rbm
