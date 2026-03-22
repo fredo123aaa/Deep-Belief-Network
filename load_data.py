@@ -8,9 +8,7 @@ def lire_alpha_digit(c):
     mat = sio.loadmat('binaryalphadigs.mat')
     data = mat['dat'][c]
     samples = np.array([data[i] for i in range(len(data))])
-    print(samples.shape)
     X = samples.reshape(-1, 20*16)
-    print(X.shape)
     return X
        
 if __name__ == "__main__":
