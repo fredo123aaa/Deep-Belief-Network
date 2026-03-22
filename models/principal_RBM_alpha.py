@@ -6,6 +6,8 @@ sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 from utils import sigmoid, sample_bernoulli
 from load_data import lire_alpha_digit
 
+#Building an object RBM, we could also use an array but we consider this a more organized approach
+#We are using its __init__ as a little replacement of init_RBM
 class RBM:
     def __init__(self, n_visible, n_hidden):
         self.n_visible = n_visible
@@ -83,9 +85,9 @@ def generer_image_RBM(rbm, n_gibbs=1000, n_images=10, img_shape=(20,16)):
     return v
 
 if __name__ == "__main__":
-    DATASET_INDEX = 11
+    DATASET_INDEX = 12
 
-    N_GIBBS = 1000
+    N_GIBBS = 100
 
     N_EPOCHS = 100 # I prefer 200
     L_RATE = 0.01
