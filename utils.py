@@ -13,4 +13,5 @@ def softmax(x):
     e = np.exp(x - np.max(x, axis=1, keepdims=True))
     return e/e.sum(axis=1, keepdims=True)
 
-def 
+def sample_bernoulli(probs):
+    return np.random.rand(*probs.shape) < probs
