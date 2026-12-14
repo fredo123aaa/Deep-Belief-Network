@@ -1,11 +1,13 @@
 import scipy.io as sio
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
 
-mat = sio.loadmat('binaryalphadigs.mat')
-
-def lire_alpha_digit(c):
-    mat = sio.loadmat('binaryalphadigs.mat')
+def lire_alpha_digit(c, path=None):
+    path = Path(path) if path is not None else Path(__file__).parent / 'binaryalphadigs.mat'
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing {path}. See README.md for dataset setup.")
+    mat = sio.loadmat(path)
     data = mat['dat']
     if isinstance(c, int):#We made this to generalize the input of 
         c = [c]
