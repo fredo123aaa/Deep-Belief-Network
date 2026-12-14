@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 *.npz
+__pycache__/
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/

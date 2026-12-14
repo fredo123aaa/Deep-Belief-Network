@@ -146,7 +146,7 @@ tee("Saved: results/dbn_generated_10chars.png")
 tee("PART 2 — MNIST Analysis")
 
 tee("\nLoading MNIST ...")
-X_train, Y_train, X_test, Y_test = load_mnist("mnist.npz", n_train=5000)
+X_train, Y_train, X_test, Y_test = load_mnist(n_train=5000)
 tee(f"  Train: {X_train.shape}  Test: {X_test.shape}")
 
 def run_and_log(layer_sizes, X_tr, Y_tr, label=""):

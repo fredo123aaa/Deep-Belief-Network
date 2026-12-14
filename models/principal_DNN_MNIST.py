@@ -2,6 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import sys
 import os
+from pathlib import Path
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
 from utils import sigmoid, softmax, sample_bernoulli, cross_entropy
@@ -50,20 +51,22 @@ def retropropagation(dnn, X, Y, epochs=100, lr=0.1, batch_size=10):
 
             delta = layers[-1] - y_batch
 
+            gradients = [None] * len(dnn)
             for k in range(len(dnn) - 1, -1, -1):
                 x_k = layers[k]
 
                 dW = x_k.T @ delta / B
                 db = np.mean(delta, axis=0, keepdims=True)
-                dnn[k].w -= lr * dW
-                dnn[k].b -= lr * db
-
-                if k == 0:
-                    da = np.mean(delta @ dnn[k].w.T, axis=0, keepdims=True)
-                    dnn[k].a -= lr * da
+                gradients[k] = (dW, db)
 
                 if k > 0:
                     delta = (delta @ dnn[k].w.T) * layers[k] * (1 - layers[k])
+
+            # Every gradient uses the parameters from the same forward pass.
+            # RBM visible biases are not part of this discriminative network.
+            for layer, (dW, db) in zip(dnn, gradients):
+                layer.w -= lr * dW
+                layer.b -= lr * db
 
         all_layers = entree_sortie_reseau(dnn, X)
         loss = cross_entropy(all_layers[-1], Y)
@@ -84,8 +87,11 @@ def test_DNN(dnn, X, Y):
 
     return error_rate
 
-def load_mnist(path="mnist.npz", n_train=None, binarize=True):
+def load_mnist(path=None, n_train=None, binarize=True):
 
+    path = Path(path) if path is not None else Path(__file__).resolve().parents[1] / "mnist.npz"
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing {path}. See README.md for dataset setup.")
     data = np.load(path)
     X_train = data["x_train"].reshape(-1, 784).astype(float)
     X_test  = data["x_test"].reshape(-1, 784).astype(float)
